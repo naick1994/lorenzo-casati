@@ -1,5 +1,5 @@
 // Paste the form service URL here (Formspree, Web3Forms...). While it is empty, forms open the visitor's email app.
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formspree.io/f/xzegkzzl";
 const FORM_EMAIL = "info@lorenzocasati.com";
 
 const menu = document.querySelector(".menu");
