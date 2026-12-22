@@ -1,6 +1,6 @@
 // Paste the form service URL here (Formspree, Web3Forms...). While it is empty, forms open the visitor's email app.
 const FORM_ENDPOINT = "https://formspree.io/f/xzegkzzl";
-// Visitors who tick the box join list 1 ("Newsletter") in Odoo Email Marketing. Empty = off.
+// Everyone who sends a form joins list 1 ("Newsletter") in Odoo Email Marketing. Empty = off.
 const NEWSLETTER = "https://shop.lorenzocasati.com/website/form/mailing.contact", NEWSLETTER_LIST = "1";
 const FORM_EMAIL = "info@lorenzocasati.com";
 

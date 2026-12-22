@@ -41,7 +41,7 @@ def pic(m):  # {{pic name|alt|extra attrs}}
 def form(m):
     kind,subject,btn=m[1].split('|')
     extra='<label>Phone<input name="Phone" type="tel" required autocomplete="tel"></label><label>Where would you like to train?<input name="Location"></label>' if kind=='coaching' else '<label>Message<textarea name="Message" required></textarea></label>'
-    return f'<form data-subject="{subject}"><label>Name<input name="Name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label>{extra}<label class="check"><input type="checkbox" name="Newsletter" value="yes"><span>Send me news from Lorenzo and his shop by email. I can unsubscribe at any time.</span></label><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn">{btn}</button><p class="note" role="status"></p></form>'
+    return f'<form data-subject="{subject}"><label>Name<input name="Name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label>{extra}<input type="hidden" name="Newsletter" value="yes"><p class="check" style="display:block">By sending this form you also join the newsletter with news from Lorenzo and his shop. You can unsubscribe at any time.</p><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn">{btn}</button><p class="note" role="status"></p></form>'
 
 
 def page(name,title,desc,body):
