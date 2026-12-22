@@ -1,4 +1,4 @@
-// Paste the form service URL here (Formspree, Web3Forms...). While it is empty, forms open the visitor's email app.
+// Where the forms are sent. Empty = open the visitor's email app.
 const FORM_ENDPOINT = "https://formspree.io/f/xzegkzzl";
 // Everyone who sends a form joins list 1 ("Newsletter") in Odoo Email Marketing. Empty = off.
 const NEWSLETTER = "https://shop.lorenzocasati.com/website/form/mailing.contact", NEWSLETTER_LIST = "1";
@@ -99,16 +99,15 @@ if (!still) {
   addEventListener("scroll", wake, { passive: true }); addEventListener("resize", wake); tick();
 }
 
-// Opening photos take turns; the visitor can stop them, and reduced motion keeps the first one
+// Opening photos take turns; reduced motion keeps the first one
 {
-  const box = document.querySelector(".hero"), shots = box ? [...box.querySelectorAll(":scope>img")] : [], b = box && box.querySelector(".pause");
+  const box = document.querySelector(".hero"), shots = box ? [...box.querySelectorAll(":scope>img")] : [];
   if (shots.length > 1 && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
-    let n = 0, on = true;
-    shots[0].classList.add("on"); box.classList.add("run"); b.hidden = false;
-    b.addEventListener("click", () => { on = !on; b.textContent = on ? "Pause photos" : "Play photos"; });
+    let n = 0;
+    shots[0].classList.add("on"); box.classList.add("run");
     setInterval(() => {
       const next = (n + 1) % shots.length;
-      if (!on || document.hidden || scrollY > innerHeight || !shots[next].complete || !shots[next].naturalWidth) return;
+      if (document.hidden || scrollY > innerHeight || !shots[next].complete || !shots[next].naturalWidth) return;
       shots[n].classList.remove("on"); shots[n = next].classList.add("on");
     }, 5000);
   }
