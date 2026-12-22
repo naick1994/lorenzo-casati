@@ -12,12 +12,7 @@ FILMS = {'VgE3vcpgdP0':'Red Bull King of the Air 2025, the final','mFihMQNGUm4':
  'rWD2zOThYgo':'Wave riding in Mauritius','cCPFeYm4o0s':'The Next Level','eAZvTS7HiIY':'Unleash the Force. The road to King of the Air','nyNvP2V0Lt0':'Featured on Italian television'}
 NEW = json.loads((R/'src/films.json').read_text())  # kept up to date by tools/update_films.py
 FILMS |= {x['id']:x['title'] for x in NEW}
-RESULTS = {'2026':['1st Red Bull King of the Air, Cape Town','2nd GKA Big Air Kite World Cup, Greece','3rd GKA Big Air world ranking'],
- '2025':['1st GKA Big Air World Champion','1st Red Bull King of the Air, Cape Town','1st Red Bull Megaloop, Noordwijk','1st Red Bull King of the Air Qualifier, Tarifa','2nd Lords of Tram, GKA Twintip World Cup'],
- '2024':['Award Rider of the Year, Qatar Airways GKA Awards','1st Red Bull King of the Air Qualifier, Cold Hawaii','1st Red Bull King of the Air Qualifier, Tarifa','2nd Red Bull King of the Air, Cape Town'],
- '2023':["Award Mystic Move of the Day, Red Bull King of the Air",'First Triple kiteloop, the first ever landed, Tarifa','2nd Red Bull King of the Air, Cape Town','2nd GKA Strapless Big Air world ranking','3rd GKA Twintip Big Air world ranking'],
- '2022':['1st Red Bull King of the Air, Cape Town','1st BAKL Big Air World Champion','1st Spanish Champion, Strapless','1st Spanish Champion, Wave','2nd Cold Hawaii Games','3rd GKA Strapless Big Air world ranking'],
- '2021':['1st Spanish Champion, Strapless','2nd Cold Hawaii Games']}
+RESULTS = json.loads((R/'src/results.json').read_text())  # casatibrothers.com reads this same file, so edit results only there
 REDIRECTS = {'homepage-2':'/','home':'/','coaching':'/coaching-1-to-1','cart':'https://shop.lorenzocasati.com','video':'/gallery','conviertete-en-embajador':'https://shop.lorenzocasati.com/es/become-an-harlem-ambassador','diventa-ambassador-italia':'https://shop.lorenzocasati.com/it/become-an-harlem-ambassador',
  'demo-day-spain':'https://shop.lorenzocasati.com/es/demo','demo-day-canary':'https://shop.lorenzocasati.com/es/demo'}
 
@@ -39,6 +34,8 @@ def results(_):
             p,t=r.split(' ',1); o+=f'<li{" class=win" if p in ("1st","First") else ""}><span>{p}</span>{t}</li>'
         o+='</ul></section>'
     return o+'</div>'
+def press(_):  # newest first; casatibrothers.com reads the same file
+    return '<ul class="press">'+''.join(f'<li><a href="{x["url"]}"><q>{html.escape(x["title"])}</q><small>{", ".join(filter(None,(x["source"],x["date"])))}</small></a></li>' for x in json.loads((R/'src/press.json').read_text()) if 'lorenzo' in x['on'])+'</ul>'
 def pic(m):  # {{pic name|alt|extra attrs}}
     n,alt,*x=(m[1].split('|')+[''])
     small=(R/f'assets/img/{n}-s.webp').exists(); from_ = f' srcset="assets/img/{n}-s.webp 900w, assets/img/{n}.webp 2000w" sizes="{ "(max-width:900px) 100vw, 60vw" if "half" in x[0] else "100vw"}"' if small else ''
@@ -51,7 +48,7 @@ def form(m):
 
 
 def page(name,title,desc,body):
-    for k,f in (('films',film),('results',results),('pic',pic),('form',form)): body=re.sub(r'\{\{'+k+r' ?(.*?)\}\}',f,body)
+    for k,f in (('films',film),('results',results),('press',press),('pic',pic),('form',form)): body=re.sub(r'\{\{'+k+r' ?(.*?)\}\}',f,body)
     li=lambda u,t: f'<a href="{u}"'+(' aria-current="page"' if u==name else '')+f'>{t}</a>'
     path='' if name=='index' else name
     ld='<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lorenzo Casati","jobTitle":"Professional kitesurfer","birthDate":"2005-11-25","birthPlace":"Como, Italy","nationality":"Italian","url":"'+URL+'","image":"'+URL+'/assets/img/og.jpg","sameAs":["'+'","'.join(u for _,u in SOCIAL)+'"]}</script>' if name=='index' else ''

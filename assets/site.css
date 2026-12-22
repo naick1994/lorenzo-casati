@@ -145,7 +145,7 @@ footer blockquote{max-width:24em;font-size:clamp(1.3rem,2.3vw,2.2rem);font-weigh
 .made:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(12,20,18,.65),rgba(12,20,18,0) 45%)}
 .made>div{position:absolute;z-index:1;left:var(--pad);top:clamp(32px,6vw,88px);max-width:36ch}
 .made h2{font-size:clamp(2.6rem,7vw,7rem)}.made p{margin-top:1rem}
-@media(max-width:700px){.made>img{height:auto;aspect-ratio:4/5}.made>div{right:var(--pad)}}
+@media(max-width:700px){.made:after{content:none}.made>img{height:auto;aspect-ratio:4/5}.made>div{position:static;max-width:none;padding:28px var(--pad) 36px}.made{background:var(--deep)}}
 /* gallery */
 .gal{columns:3;column-gap:12px;padding:12px}
 .gal button{display:block;width:100%;padding:0;border:0;margin:0 0 12px;cursor:zoom-in;break-inside:avoid;background:var(--haze)}
