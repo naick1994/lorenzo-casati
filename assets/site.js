@@ -1,5 +1,7 @@
 // Paste the form service URL here (Formspree, Web3Forms...). While it is empty, forms open the visitor's email app.
 const FORM_ENDPOINT = "https://formspree.io/f/xzegkzzl";
+// Each message also becomes a lead in the Odoo CRM. Empty = off.
+const ODOO_LEADS = "https://shop.lorenzocasati.com/website/form/crm.lead";
 const FORM_EMAIL = "info@lorenzocasati.com";
 
 const menu = document.querySelector(".menu");
@@ -113,6 +115,13 @@ document.querySelectorAll("form").forEach(form => form.addEventListener("submit"
   try {
     const r = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
     if (!r.ok) throw 0;
+    if (ODOO_LEADS) {
+      const lead = new FormData(), put = (k, v) => v && lead.append(k, v);
+      put("name", `${form.dataset.subject}: ${data.get("Name")}`); put("contact_name", data.get("Name")); put("email_from", data.get("email")); put("phone", data.get("Phone"));
+      put("description", [data.get("Message"), data.get("Location") && `Where: ${data.get("Location")}`].filter(Boolean).join("\n"));
+      // the email has already gone through Formspree, so a failure here must not alarm the visitor
+      fetch(ODOO_LEADS, { method: "POST", body: lead, mode: "no-cors", credentials: "omit", keepalive: true }).catch(() => {});
+    }
     form.reset(); note.textContent = "Message sent. We'll reply as soon as possible.";
   } catch { note.textContent = `The message was not sent. Try again, or write to ${FORM_EMAIL}.`; }
   btn.disabled = false;
