@@ -41,7 +41,7 @@ def pic(m):  # {{pic name|alt|extra attrs}}
 def form(m):
     kind,subject,btn=m[1].split('|')
     extra='<label>Phone<input name="Phone" type="tel" required autocomplete="tel"></label><label>Where would you like to train?<input name="Location"></label>' if kind=='coaching' else '<label>Message<textarea name="Message" required></textarea></label>'
-    return f'<form data-subject="{subject}"><label>Name<input name="Name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label>{extra}<input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn">{btn}</button><p class="note" role="status"></p></form>'
+    return f'<form data-subject="{subject}"><label>Name<input name="Name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label>{extra}<label class="check"><input type="checkbox" name="Newsletter" value="yes"><span>Send me news from Lorenzo and his shop by email. I can unsubscribe at any time.</span></label><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn">{btn}</button><p class="note" role="status"></p></form>'
 
 
 def page(name,title,desc,body):
@@ -59,7 +59,7 @@ def page(name,title,desc,body):
 <body class="{'home' if name=='index' else ''}"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><a href="./"><img class="sig" src="assets/logo/signature-white.webp" alt="Lorenzo Casati, home" width="1800" height="462"></a><nav aria-label="Main"><button class="menu" aria-expanded="false">Menu</button><ul>{''.join(('<li class="buy">' if t=='Shop' else '<li>')+li(u,t)+'</li>' for u,t in NAV)}</ul></nav></header>
 <main id="main">{body}</main>
-<footer><img class="sig" src="assets/logo/signature.webp" alt="" loading="lazy" width="1800" height="462"><nav aria-label="Social">{''.join(li(u,t) for t,u in SOCIAL)}<a href="https://casatibrothers.com">Casati Brothers</a></nav><div class="fine"><span>© 2026 Lorenzo Casati</span><a href="privacy">Privacy e cookie</a></div></footer>
+<footer><blockquote>“Embrace the elements, follow your passions, unleash your full power and carve your own epic tales.”</blockquote><img class="sig" src="assets/logo/signature.webp" alt="Lorenzo Casati" loading="lazy" width="1800" height="462"><nav aria-label="Social">{''.join(li(u,t) for t,u in SOCIAL)}<a href="https://casatibrothers.com">Casati Brothers</a></nav><div class="fine"><span>© 2026 Lorenzo Casati</span><a href="privacy">Privacy e cookie</a></div></footer>
 <script src="assets/site.js" defer></script></body></html>''')
 names=[]
 for p in sorted((R/'src/pages').glob('*.html')):

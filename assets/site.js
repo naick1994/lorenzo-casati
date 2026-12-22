@@ -1,7 +1,7 @@
 // Paste the form service URL here (Formspree, Web3Forms...). While it is empty, forms open the visitor's email app.
 const FORM_ENDPOINT = "https://formspree.io/f/xzegkzzl";
-// Each message also becomes a lead in the Odoo CRM. Empty = off.
-const ODOO_LEADS = "https://shop.lorenzocasati.com/website/form/crm.lead";
+// Visitors who tick the box join list 1 ("Newsletter") in Odoo Email Marketing. Empty = off.
+const NEWSLETTER = "https://shop.lorenzocasati.com/website/form/mailing.contact", NEWSLETTER_LIST = "1";
 const FORM_EMAIL = "info@lorenzocasati.com";
 
 const menu = document.querySelector(".menu");
@@ -62,7 +62,12 @@ if (!still) {
     const words = h.textContent.split(" ");
     h.replaceChildren(...words.flatMap((t, i) => { const w = document.createElement("span"), n = document.createElement("i"); w.className = "w"; n.textContent = t; n.style.setProperty("--i", i); w.append(n); return i ? [" ", w] : [w]; }));
   });
-  const pars = $(".split>img, .bleed>img"); pars.forEach(i => i.classList.add("par"));
+  // Lorenzo's own words light up as you read down
+  const voices = $(".voice blockquote").map(q => {
+    q.replaceChildren(...q.textContent.split(" ").flatMap((t, i) => { const w = document.createElement("span"); w.textContent = t; return i ? [" ", w] : [w]; }));
+    return [q, [...q.querySelectorAll("span")]];
+  });
+  const pars = $(".split>img, .bleed>img, .voice>img"); pars.forEach(i => i.classList.add("par"));
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -14% 0px" });
   $("main h2, .head h1, .year li").forEach(x => seen.observe(x));
   // a wiped photo has no visible area of its own, so watch its section
@@ -84,6 +89,7 @@ if (!still) {
       else if (d < -3) { top.classList.remove("off"); top.classList.add("stuck"); }
     }
     pars.forEach(i => { const r = i.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) i.style.setProperty("--k", (clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1) * -6).toFixed(2)); });
+    voices.forEach(([q, ws]) => { const r = q.getBoundingClientRect(); if (r.bottom > -vh && r.top < vh * 1.5) { const t = (vh * .88 - r.top) / (vh * .5 + r.height * .4) * (ws.length + 4); ws.forEach((w, i) => w.style.opacity = clamp(t - i, 0, 4) / 4 * .78 + .22); } });
     if (film) { const r = film.getBoundingClientRect(); film.style.setProperty("--p", clamp(1 - r.top / (vh * .85), 0, 1).toFixed(4)); }
     gear.forEach((g, i) => { const r = g.getBoundingClientRect(); if (r.bottom > -vh && r.top < vh * 1.5) { const t = clamp((r.top - vh * .3) / (vh * .75), 0, 1); g.style.setProperty("--g", t.toFixed(4)); } });
     live = Math.abs(tx - mx) > .002 || Math.abs(ty - my) > .002;
@@ -115,12 +121,10 @@ document.querySelectorAll("form").forEach(form => form.addEventListener("submit"
   try {
     const r = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
     if (!r.ok) throw 0;
-    if (ODOO_LEADS) {
-      const lead = new FormData(), put = (k, v) => v && lead.append(k, v);
-      put("name", `${form.dataset.subject}: ${data.get("Name")}`); put("contact_name", data.get("Name")); put("email_from", data.get("email")); put("phone", data.get("Phone"));
-      put("description", [data.get("Message"), data.get("Location") && `Where: ${data.get("Location")}`].filter(Boolean).join("\n"));
-      // the email has already gone through Formspree, so a failure here must not alarm the visitor
-      fetch(ODOO_LEADS, { method: "POST", body: lead, mode: "no-cors", credentials: "omit", keepalive: true }).catch(() => {});
+    if (NEWSLETTER && data.get("Newsletter")) {
+      const c = new FormData(); c.append("name", data.get("Name")); c.append("email", data.get("email")); c.append("list_ids", NEWSLETTER_LIST);
+      // the message has already gone through Formspree, so a failure here must not alarm the visitor
+      fetch(NEWSLETTER, { method: "POST", body: c, mode: "no-cors", credentials: "omit", keepalive: true }).catch(() => {});
     }
     form.reset(); note.textContent = "Message sent. We'll reply as soon as possible.";
   } catch { note.textContent = `The message was not sent. Try again, or write to ${FORM_EMAIL}.`; }
