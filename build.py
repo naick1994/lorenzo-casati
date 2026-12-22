@@ -4,7 +4,7 @@ import pathlib, re, html
 R = pathlib.Path(__file__).parent
 URL = 'https://www.lorenzocasati.com'
 NAV = [('about','About'),('results','Results'),('gallery','Gallery'),('collabs','Collabs'),('coaching-1-to-1','Coaching'),
-       ('https://blog.tribala.travel/en/kite-trips-with-lorenzo-casati/','Trips'),('https://shop.lorenzocasati.com','Shop'),('contact','Contact')]
+       ('https://blog.tribala.travel/en/kite-trips-with-lorenzo-casati/','Trips'),('contact','Contact'),('https://shop.lorenzocasati.com','Shop')]
 SOCIAL = [('Instagram','https://www.instagram.com/lorenzo__casati/'),('YouTube','https://www.youtube.com/@lorenzocasati1/videos'),('TikTok','https://www.tiktok.com/@lorenzo__casati')]
 FILMS = {'VgE3vcpgdP0':'Red Bull King of the Air 2025, the final','mFihMQNGUm4':'Dream. My journey to world champion','UB51b1y21rQ':'Red Bull Megaloop 2025, the final',
  'OE0M0ZPJ8y8':'The Trilogy. Winning the impossible','sovjf4QGInw':'Swell. The raw energy of the Atlantic','7ltncYzGcBc':"The world's first triple kiteloop, Tarifa",
@@ -43,6 +43,7 @@ def form(m):
     extra='<label>Phone<input name="Phone" type="tel" required autocomplete="tel"></label><label>Where would you like to train?<input name="Location"></label>' if kind=='coaching' else '<label>Message<textarea name="Message" required></textarea></label>'
     return f'<form data-subject="{subject}"><label>Name<input name="Name" required autocomplete="name"></label><label>Email<input name="Email" type="email" required autocomplete="email"></label>{extra}<input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn">{btn}</button><p class="note" role="status"></p></form>'
 
+
 def page(name,title,desc,body):
     for k,f in (('films',film),('results',results),('pic',pic),('form',form)): body=re.sub(r'\{\{'+k+r' ?(.*?)\}\}',f,body)
     li=lambda u,t: f'<a href="{u}"'+(' aria-current="page"' if u==name else '')+f'>{t}</a>'
@@ -54,9 +55,9 @@ def page(name,title,desc,body):
 <title>{title}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{URL}/{path}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="{URL}/assets/img/og.jpg"><meta property="og:url" content="{URL}/{path}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3b5698"><link rel="icon" href="assets/logo/favicon.png"><link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css">{ld}</head>
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js')</script><link rel="stylesheet" href="assets/site.css">{ld}</head>
 <body class="{'home' if name=='index' else ''}"><a class="skip" href="#main">Skip to content</a>
-<header class="top"><a href="./"><img class="sig" src="assets/logo/signature-white.webp" alt="Lorenzo Casati, home" width="1800" height="462"></a><nav aria-label="Main"><button class="menu" aria-expanded="false">Menu</button><ul>{''.join('<li>'+li(u,t)+'</li>' for u,t in NAV)}</ul></nav></header>
+<header class="top"><a href="./"><img class="sig" src="assets/logo/signature-white.webp" alt="Lorenzo Casati, home" width="1800" height="462"></a><nav aria-label="Main"><button class="menu" aria-expanded="false">Menu</button><ul>{''.join(('<li class="buy">' if t=='Shop' else '<li>')+li(u,t)+'</li>' for u,t in NAV)}</ul></nav></header>
 <main id="main">{body}</main>
 <footer><img class="sig" src="assets/logo/signature.webp" alt="" loading="lazy" width="1800" height="462"><nav aria-label="Social">{''.join(li(u,t) for t,u in SOCIAL)}<a href="https://casatibrothers.com">Casati Brothers</a></nav><div class="fine"><span>© 2026 Lorenzo Casati</span><a href="privacy">Privacy e cookie</a></div></footer>
 <script src="assets/site.js" defer></script></body></html>''')
