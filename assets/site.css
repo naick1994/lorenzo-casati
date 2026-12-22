@@ -31,11 +31,14 @@ p{max-width:62ch;text-wrap:pretty}
 .menu{display:none;background:none;border:0;color:inherit;font:650 1rem Archivo,sans-serif;padding:10px 0;cursor:pointer}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--sky);color:#fff;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%}
-.hero .in{position:relative;width:min(66%,980px);padding:0 0 clamp(36px,6vw,84px) var(--pad)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--fy,40%);opacity:0;transition:opacity 1.4s ease}
+.hero>img:first-child,.hero.run>img.on{opacity:1}.hero.run>img:not(.on){opacity:0}
+.hero>img:nth-child(1){--fy:88%}.hero>img:nth-child(2){--fy:8%}.hero>img:nth-child(3){--fy:22%}.hero>img:nth-child(4){--fy:30%}.hero>img:nth-child(5){--fy:18%}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(26,42,94,.78),rgba(26,42,94,0) 50%),linear-gradient(rgba(26,42,94,.5),rgba(26,42,94,0) 22%);pointer-events:none}
+.hero .in{position:relative;z-index:1;width:min(38%,680px);padding:0 0 clamp(36px,6vw,84px) var(--pad)}
 .hero .auto{width:100%;margin-bottom:clamp(24px,4vw,56px);animation:write 1.9s cubic-bezier(.6,.05,.3,1) .25s both}
 @keyframes write{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -2% -10% 0)}}
-.hero h1{font-size:clamp(1.5rem,2.7vw,2.6rem);line-height:1.12;margin-bottom:1.1em}
+.hero h1{font-size:clamp(1.5rem,2.1vw,2.2rem);line-height:1.12;margin-bottom:1.1em}
 /* page head */
 .head{position:relative;min-height:min(74svh,720px);display:flex;align-items:flex-end;background:var(--sky);color:#fff;padding:150px var(--pad) clamp(32px,5vw,64px);overflow:hidden}
 .head>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -194,7 +197,7 @@ dialog[open] img{animation:pop .45s cubic-bezier(.16,.9,.24,1)}@keyframes pop{fr
  .top ul{position:fixed;inset:0;z-index:30;background:var(--deep);flex-direction:column;justify-content:center;gap:14px;padding:var(--pad);visibility:hidden;opacity:0;transition:opacity .2s}
  .top li a{font-size:1.9rem;font-stretch:125%;font-weight:700}
  .open .top ul{visibility:visible;opacity:1}.open .menu{position:fixed;top:20px;right:var(--pad)}.open{overflow:hidden}
- .hero{min-height:100svh}.hero>img{height:66%;object-position:91% 50%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+ .hero{min-height:100svh}.hero>img{height:66%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
  .hero .in{width:100%;padding-right:var(--pad)}.hero .in{z-index:1}
  .two>*,.two.flip>*{grid-column:1/-1!important}
  .kings{flex-direction:column;height:auto}.king,.king:first-child,.kings:hover .king{flex:none;aspect-ratio:4/3}
@@ -210,3 +213,23 @@ dialog[open] img{animation:pop .45s cubic-bezier(.16,.9,.24,1)}@keyframes pop{fr
 }
 @media(max-width:560px){.film{grid-column:1/-1}.press{columns:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.jump{height:auto}}
+/* opening photos on phones: the photo ends where the text begins */
+@media(max-width:900px){
+ .hero>img{height:calc(100svh - 360px)}
+ .js .hero>img{transform-origin:50% 0}
+ .voice:not(.plain){min-height:max(100svh,700px)}
+}
+@media(max-width:600px){.hero .btns{flex-direction:column;align-items:flex-start}}
+@media(max-width:350px){.hero .pause{padding:10px 8px;font-size:.85rem}}
+@media(max-width:900px) and (max-height:620px) and (orientation:portrait){
+ .hero>img{height:calc(100svh - 290px)}
+ .hero .auto{width:72%;margin-bottom:14px}.hero h1{font-size:1.25rem;margin-bottom:.8em}
+ .hero .in{padding-bottom:20px}.hero .pause{bottom:20px}
+}
+@media(max-width:900px) and (max-height:500px) and (orientation:landscape){
+ .hero>img{height:100%;-webkit-mask-image:none;mask-image:none}.hero>img:nth-child(4){--fy:0%}
+ .hero .in{width:36%;padding-right:0}.hero h1{font-size:1.15rem}
+}
+@media(max-width:900px) and (max-height:620px){
+ .top ul{justify-content:safe center;overflow-y:auto;gap:4px;padding-block:56px 20px}.top li a{font-size:1.4rem}
+}

@@ -99,6 +99,21 @@ if (!still) {
   addEventListener("scroll", wake, { passive: true }); addEventListener("resize", wake); tick();
 }
 
+// Opening photos take turns; the visitor can stop them, and reduced motion keeps the first one
+{
+  const box = document.querySelector(".hero"), shots = box ? [...box.querySelectorAll(":scope>img")] : [], b = box && box.querySelector(".pause");
+  if (shots.length > 1 && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    let n = 0, on = true;
+    shots[0].classList.add("on"); box.classList.add("run"); b.hidden = false;
+    b.addEventListener("click", () => { on = !on; b.textContent = on ? "Pause photos" : "Play photos"; });
+    setInterval(() => {
+      const next = (n + 1) % shots.length;
+      if (!on || document.hidden || scrollY > innerHeight || !shots[next].complete || !shots[next].naturalWidth) return;
+      shots[n].classList.remove("on"); shots[n = next].classList.add("on");
+    }, 5000);
+  }
+}
+
 const dlg = document.querySelector("dialog");
 if (dlg) {
   document.querySelectorAll(".gal button").forEach(b => b.addEventListener("click", () => {
