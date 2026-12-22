@@ -61,6 +61,27 @@ p{max-width:62ch;text-wrap:pretty}
 .king div{position:absolute;z-index:1;left:clamp(16px,2vw,32px);bottom:clamp(16px,2vw,28px);right:16px}
 .king b{display:block;font-size:clamp(2.6rem,6.4vw,6.4rem);font-weight:780;font-stretch:125%;line-height:.9;letter-spacing:-.04em}
 .king span{display:block;margin-top:.7rem;max-width:30ch}
+/* the jump, driven by scroll */
+.jump{height:420svh;background:#b7b6bd}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.jump canvas{position:absolute;top:0;left:66%;height:165svh;aspect-ratio:580/1280;transform:translate(-50%,var(--pan,0));-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%,#000 74%,transparent);mask-image:linear-gradient(90deg,transparent,#000 32%,#000 74%,transparent)}
+.say{position:absolute;left:var(--pad);bottom:clamp(32px,6vw,84px);z-index:1}
+.say h2{max-width:9.5em}
+.num{font-size:clamp(5rem,19vw,19rem);font-weight:800;font-stretch:125%;letter-spacing:-.06em;line-height:.86;margin:.12em 0 0 -.04em;white-space:nowrap;max-width:none;opacity:var(--n,1);transform:translateY(calc((1 - var(--n,1))*40px))}
+/* full-bleed film */
+.film-bleed{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--deep);overflow:hidden}
+.film-bleed video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-bleed:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(19,29,63,.8));pointer-events:none}
+.film-bleed>div{position:relative;z-index:1;padding:var(--gap) var(--pad) clamp(36px,6vw,84px)}
+.film-bleed h2{font-size:clamp(2.4rem,7vw,7rem)}.film-bleed p{margin:1.2rem 0 1.8rem}
+.pause{position:absolute;z-index:2;right:var(--pad);bottom:clamp(36px,6vw,84px);background:rgba(19,29,63,.55);color:#fff;border:0;border-radius:3px;padding:10px 14px;font:600 .95rem Archivo,sans-serif;cursor:pointer}
+/* half-page photo, edge to edge */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:100svh}
+.split>.stack{align-self:center;padding:var(--gap) var(--pad)}
+.split>img{width:100%;height:100%;object-fit:cover;min-height:0}
+.split .media{position:relative;min-height:100%}.split video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .media .pause{right:20px;bottom:20px}
+.split.sunset{background:#f3cda4}.split.sunset form{margin-top:36px}.split.sunset input,.split.sunset textarea{border-color:transparent}
 /* full bleed photo */
 .bleed{position:relative;background:#a9d6c4}
 .bleed>img{width:100%;height:min(94svh,960px);object-fit:cover}
@@ -134,5 +155,10 @@ footer .fine{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.95rem;opacity:.
  .film{grid-column:span 3}.press,.gal{columns:2}.logos{grid-template-columns:1fr 1fr}
  .concepts{grid-template-columns:1fr}.year{grid-template-columns:1fr;gap:12px}
 }
+@media(max-width:900px){
+ .jump{height:340svh}.jump canvas{left:50%;height:130svh}
+ .split{grid-template-columns:1fr;min-height:0}.split>img{aspect-ratio:1;height:auto}.split:not(.flip):not(.sunset)>img{order:-1}.split .media{min-height:0;aspect-ratio:4/5}
+ .film-bleed .pause{bottom:auto;top:20px;right:20px}
+}
 @media(max-width:560px){.film{grid-column:1/-1}.press{columns:1}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.jump{height:auto}}
